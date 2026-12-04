@@ -1,0 +1,6 @@
+{
+  "name": "Nobre Barber - Barbearia Premium",
+  "description": "Precisão em cada detalhe. Presença em cada estilo. Barbearia premium e exclusiva.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

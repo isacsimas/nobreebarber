@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-gold-300: #e5d29c;
+  --color-gold-400: #d4bc79;
+  --color-gold-500: #c5a869;
+  --color-gold-600: #a5894b;
+
+  --color-dark-bg: #09090b;
+  --color-dark-surface: #0e0e11;
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+}
+
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #f4f4f2;
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-display);
+    letter-spacing: 0.03em;
+    line-height: 0.96;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a869;
+}
+
+/* Animated GPU-composited underline on navigation links */
+.hover-gold-line {
+  position: relative;
+}
+.hover-gold-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: #c5a869;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s var(--ease-editorial), opacity 0.28s ease;
+  opacity: 0.85;
+}
+.hover-gold-line[data-active="true"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Discrete rectangular outline button (no gold fill sweep) */
+.btn-fill-gold {
+  transition:
+    color 0.25s var(--ease-editorial),
+    border-color 0.25s var(--ease-editorial),
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-editorial);
+}
+.btn-fill-gold:active {
+  opacity: 0.85;
+  transform: scale(0.988);
+}
+
+/* Discrete rectangular primary gold button (no gold fill sweep) */
+.btn-primary-gold {
+  transition:
+    background-color 0.25s var(--ease-editorial),
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-editorial);
+}
+.btn-primary-gold:active {
+  opacity: 0.88;
+  transform: scale(0.988);
+}
+
+/* Restrict hover states to pointer devices so touch taps never stick */
+@media (hover: hover) {
+  .hover-gold-line:hover::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  .btn-fill-gold:hover {
+    color: #c5a869;
+    border-color: rgba(197, 168, 105, 0.75);
+  }
+  .btn-primary-gold:hover {
+    background-color: #d4bc79;
+  }
+}
+
+/* Hero entrance & ambient motion */
+@keyframes heroMediaFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes heroArrowFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+
+@keyframes headerEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.header-enter {
+  animation: headerEnter 0.65s var(--ease-editorial) both;
+}
+
+.hero-media-enter {
+  animation: heroMediaFade 1s var(--ease-editorial) both;
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 24s ease-in-out infinite alternate;
+  backface-visibility: hidden;
+}
+
+.hero-arrow-float {
+  animation: heroArrowFloat 2.6s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+  .hero-ken-burns {
+    animation-duration: 28s;
+  }
+}
+
+@keyframes menuLinkIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.menu-link-enter {
+  animation: menuLinkIn 0.34s var(--ease-editorial) both;
+}
+
+/* Subtle modal transitions */
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-backdrop-enter {
+  animation: modalBackdropIn 0.24s var(--ease-editorial) both;
+}
+
+.modal-panel-enter {
+  animation: modalPanelIn 0.34s var(--ease-editorial) both;
+}
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .header-enter,
+  .hero-media-enter,
+  .hero-ken-burns,
+  .hero-arrow-float,
+  .menu-link-enter,
+  .modal-backdrop-enter,
+  .modal-panel-enter {
+    animation: none !important;
+  }
+
+  .hover-gold-line::after,
+  .btn-fill-gold,
+  .btn-primary-gold {
+    transition-duration: 0.01ms !important;
+  }
+}
